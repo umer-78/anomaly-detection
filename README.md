@@ -32,7 +32,7 @@ nothing about the series. Its real F1 is **0.022** — and its point-adjusted F1
 Point-adjusted F1 is the convention in a large share of published time-series
 anomaly detection. This is why the random detector is shipped in the box.
 
-- **27 tests**, Python 3.10–3.12, no runtime dependencies
+- **27 tests**, Python 3.11–3.14, no runtime dependencies
 - 2,688 hours of labelled metric data with four different kinds of fault
 
 ## Quick start
