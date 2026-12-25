@@ -35,3 +35,13 @@ jobs:
           anomaly describe
           anomaly evaluate
           anomaly detect --detector seasonal --limit 5
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the demo
+        run: node --test tests/web/*.test.mjs

@@ -1,0 +1,40 @@
+/* parts shared by the charts and controls on this page; the page's own look is in app.css */
+:root { --c1: light-dark(#257de0, #338ced); --c2: light-dark(#f47230, #e76624); --c3: light-dark(#00b894, #00a888); --c4: light-dark(#f2a600, #d28e05); --c5: light-dark(#ee7fac, #e24d8b); --c6: light-dark(#008a17, #0aac23); --c7: light-dark(#6a4ce2, #9887ef); --c8: light-dark(#ec4647, #eb6263); }
+.chart { position: relative; width: 100%; outline-offset: 4px; border-radius: 4px; touch-action: pan-y; }
+.chart svg { display: block; overflow: visible; }
+.chart text { font: 500 11.5px/1 var(--font); fill: var(--w-dim); font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--w-line-soft); stroke-width: 1; }
+.chart .mark { stroke: var(--w-dim); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .cross line { stroke: var(--w-dim); stroke-width: 1; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; font-size: 13px; color: var(--w-dim); min-height: 0; }
+.keys span { display: inline-flex; align-items: center; gap: 7px; }
+.keys i { width: 16px; height: 3px; border-radius: 2px; background: var(--c); }
+.keys i.swatch { height: 11px; width: 11px; opacity: .35; }
+.keys i.dash { background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.chart-table { margin-top: 6px; font-size: 13px; color: var(--w-dim); }
+.chart-table summary { cursor: pointer; width: max-content; padding: 4px 0; }
+.scroll { overflow: auto; max-height: 260px; }
+.chart-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.chart-table :is(th, td) { text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--w-line-soft); }
+.tip { position: fixed; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .12s; background: var(--w-ink); color: var(--w-bg); padding: 8px 11px; border-radius: 8px; font: 500 12.5px/1.45 var(--font); max-width: 270px; font-variant-numeric: tabular-nums; }
+.tip.on { opacity: 1; }
+.tip p { margin: 0; } .tip .tip-t { opacity: .72; }
+.tip i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+.tag3d { position: absolute; left: 0; top: 0; pointer-events: none; font: 600 12px/1.2 var(--font); color: var(--w-ink); white-space: nowrap; }
+.stage3d { position: relative; overflow: hidden; touch-action: pan-y; }
+.stage3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; background: none; border-radius: 0; cursor: grab; }
+.stage3d canvas:active { cursor: grabbing; }
+.no-3d-note { position: absolute; inset: auto 16px 16px; margin: 0; font-size: 14px; color: var(--w-dim); }
+/* choices as a row of buttons */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.seg button:not(.linkish) { padding: 7px 13px; min-height: 36px; font-size: 14px; font-weight: 550; background: transparent; box-shadow: none; border: 1px solid var(--w-line); color: var(--w-ink); border-radius: 8px; }
+.seg button:not(.linkish):hover { background: var(--w-line-soft); transform: none; }
+.seg button[aria-pressed="true"]:not(.linkish) { background: var(--w-ink); color: var(--w-bg); border-color: var(--w-ink); }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .lab { font-size: 13.5px; font-weight: 600; color: var(--w-ink); margin: 0; display: flex; justify-content: space-between; gap: 8px; }
+.field output { font-weight: 500; color: var(--w-dim); font-variant-numeric: tabular-nums; }
+.card > h2 { font-size: clamp(22px, 2.6vw, 30px) !important; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px !important; text-wrap: balance; }
+.card > .lead { font-size: 16.5px; line-height: 1.55; color: var(--w-dim); max-width: 66ch; margin: 0 0 22px; text-wrap: pretty; }
+.wrap { max-width: 1200px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (pointer: coarse) { .seg button:not(.linkish) { min-height: 42px; } }

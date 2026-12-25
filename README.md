@@ -6,6 +6,14 @@
 
 **Live demo:** https://umer-78.github.io/anomaly-detection/
 
+In the demo you can:
+
+- see where each of the seven detectors raised the alarm, and which alarms were real
+- break a running server five ways and time how long each detector takes to notice
+- fold sixteen weeks into a 3D landscape and take the usual day away, so only the faults stand up
+- raise alarms by hand and watch point adjustment inflate your score
+- load a CSV of your own readings, which stay in your browser
+
 Anomaly detection for metrics, in Python with no dependencies: statistical
 detectors, an isolation forest written from scratch, and — the part that matters —
 scoring that does not flatter itself.
@@ -33,6 +41,7 @@ Point-adjusted F1 is the convention in a large share of published time-series
 anomaly detection. This is why the random detector is shipped in the box.
 
 - **27 tests**, Python 3.11–3.14, no runtime dependencies
+- **16 more** check the demo's JavaScript against this package, down to the trees in the isolation forest
 - 2,688 hours of labelled metric data with four different kinds of fault
 
 ## Quick start
@@ -42,6 +51,7 @@ git clone https://github.com/umer-78/anomaly-detection.git
 cd anomaly-detection
 pip install -e ".[dev]"
 pytest -q                     # 27 tests
+node --test tests/web/*.test.mjs   # 16 tests of the demo, needs Node 22+
 
 anomaly describe
 anomaly evaluate
@@ -206,7 +216,9 @@ src/anomaly/evaluate.py    the leaderboard
 src/anomaly/cli.py         the `anomaly` command
 data/                      2,688 labelled hours, from a fixed seed
 tools/make_data.py         the generator; CI fails if the output drifts
-tests/                     27 tests
+tools/export_demo.py       copies the data into the demo and records the scores it must match
+docs/anomaly.js            the detectors and scoring for the browser
+tests/                     27 tests, plus 16 for the demo in tests/web
 ```
 
 ## Not included
