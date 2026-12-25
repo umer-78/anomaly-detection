@@ -100,7 +100,7 @@ export function lineChart(host, first) {
     const root = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
     for (const v of yt) { const y = Y(v); if (y < P - 1 || y > H - B + 1) continue; root.append(s('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'grid' }), s('text', { x: L - 7, y: y + 3.5, 'text-anchor': 'end' }, fy(v))); }
     const xt = o.x?.ticks || nice(x0, x1, Math.max(2, Math.floor(W / 110))).filter((v) => !o.x?.whole || Number.isInteger(v));
-    for (const v of xt) root.append(s('text', { x: clamp(X(v), L + 4, W - R - 4), y: H - B + 16, 'text-anchor': X(v) < L + 14 ? 'start' : X(v) > W - R - 24 ? 'end' : 'middle' }, fx(v)));
+    for (const v of xt) root.append(s('text', { x: clamp(X(v), L + 4, W - R - 4), y: H - B + 16, 'text-anchor': X(v) < L + 14 ? 'start' : X(v) > W - R - 24 ? 'end' : 'middle' }, (o.x?.tick || fx)(v)));
     if (o.x?.label) root.append(s('text', { x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle', class: 'ax' }, o.x.label));
     for (const b of o.bands || []) { const bx = b.x || xs; root.append(s('path', { d: `M${b.hi.map((v, i) => `${X(bx[i]).toFixed(1)},${Y(v).toFixed(1)}`).join('L')}L${b.lo.map((v, i) => `${X(bx[i]).toFixed(1)},${Y(v).toFixed(1)}`).reverse().join('L')}Z`, style: `fill:${b.color};opacity:${b.opacity ?? 0.16}` })); }
     for (const m of o.marks || []) root.append(s('line', { x1: X(m.x), x2: X(m.x), y1: P, y2: H - B, class: 'mark' }), m.name && s('text', { x: X(m.x) + (X(m.x) > W * 0.7 ? -5 : 5), y: P + 9, 'text-anchor': X(m.x) > W * 0.7 ? 'end' : 'start', class: 'ax' }, m.name));
@@ -120,7 +120,7 @@ export function lineChart(host, first) {
   }
   function table() {
     const { xs, fx, fy } = geo || {}, step = Math.max(1, Math.ceil(xs.length / 60));
-    more.replaceChildren(more.firstChild, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, o.x?.label || ''), o.series.map((q) => h('th', {}, q.name)))), h('tbody', {}, xs.map((v, i) => (i % step ? null : h('tr', {}, h('td', {}, fx(v)), o.series.map((q) => { const j = q.x ? q.x.indexOf(v) : i; return h('td', {}, Number.isFinite(q.y[j]) ? fy(q.y[j]) : ''); }))))))));
+    more.replaceChildren(more.firstChild, h('div', { class: 'scroll', tabIndex: 0, role: 'group', 'aria-label': 'The numbers in this chart' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, o.x?.label || o.x?.name || 'When'), o.series.map((q) => h('th', {}, q.name)))), h('tbody', {}, xs.map((v, i) => (i % step ? null : h('tr', {}, h('td', {}, fx(v)), o.series.map((q) => { const j = q.x ? q.x.indexOf(v) : i; return h('td', {}, Number.isFinite(q.y[j]) ? fy(q.y[j]) : ''); }))))))));
   }
   more.addEventListener('toggle', () => { if (more.open && geo) table(); });
   function point(i, cx, cy) {
@@ -152,6 +152,7 @@ export function lineChart(host, first) {
 let three;
 export const loadThree = () => (three ??= import('https://cdn.jsdelivr.net/npm/three@0.186.1/+esm'));
 export function stage(host, build, { fov = 38, distance = 12, pitch = 0.2, yaw = 0, minPitch = -0.5, maxPitch = 1.3, sway = 0.12, turn = true, zoom = false, height = 1, lift = 0 } = {}) {
+  if (!host.hasAttribute('role')) host.setAttribute('role', 'group');
   const st = { yaw, pitch, dist: distance, wake: () => {}, ready: null, height };
   let done;
   st.ready = new Promise((r) => { done = r; });
@@ -209,7 +210,7 @@ export function stage(host, build, { fov = 38, distance = 12, pitch = 0.2, yaw =
     renderer.domElement.addEventListener('pointerup', up); renderer.domElement.addEventListener('pointercancel', up);
     renderer.domElement.addEventListener('pointerleave', () => { pick?.(null, null, 'leave'); });
     if (zoom) renderer.domElement.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); st.dist = clamp(st.dist * (1 + e.deltaY * 0.002), distance * 0.4, distance * 1.8); wake(); }, { passive: false });
-    host.tabIndex = 0;
+    host.tabIndex = 0; if (!host.hasAttribute('role')) host.setAttribute('role', 'group');
     host.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key]; if (!k || e.target !== host) return; e.preventDefault(); st.yaw += k[0]; st.pitch = clamp(st.pitch + k[1], minPitch, maxPitch); wake(); });
     make(); size(); onTheme(make); done(st);
   });
@@ -225,3 +226,9 @@ export function dropFile(zone, input, take) {
   zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); read(e.dataTransfer.files[0]); });
 }
 export function download(name, text, type = 'text/csv') { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+
+// ── keyboard and screen readers: anything that scrolls can be reached, and the floating tools are a place of their own ──
+const reach = () => $$('.scroll, .scroll-x, pre').forEach((el) => { if (!el.hasAttribute('tabindex')) el.tabIndex = 0; if (el.hasAttribute('aria-label') && !el.hasAttribute('role')) el.setAttribute('role', 'group'); });
+const dock = () => { const d = $('.fx-dock'); if (d && !d.closest('aside')) { const a = h('aside', { 'aria-label': 'Page tools' }); d.before(a); a.append(d); } return d; };
+reach(); document.addEventListener('toggle', reach, true);
+if (!dock()) { const o = new MutationObserver(() => { if (dock()) o.disconnect(); }); o.observe(document.body, { childList: true, subtree: true }); setTimeout(() => o.disconnect(), 15000); }
