@@ -41,7 +41,7 @@ Point-adjusted F1 is the convention in a large share of published time-series
 anomaly detection. This is why the random detector is shipped in the box.
 
 - **27 tests**, Python 3.11–3.14, no runtime dependencies
-- **16 more** check the demo's JavaScript against this package, down to the trees in the isolation forest
+- **22 more** cover the demo: the page's parts, and its JavaScript against this package, down to the trees in the isolation forest
 - 2,688 hours of labelled metric data with four different kinds of fault
 
 ## Quick start
@@ -51,7 +51,7 @@ git clone https://github.com/umer-78/anomaly-detection.git
 cd anomaly-detection
 pip install -e ".[dev]"
 pytest -q                     # 27 tests
-node --test tests/web/*.test.mjs   # 16 tests of the demo, needs Node 22+
+node --test tests/web/*.test.mjs   # 22 tests of the demo, needs Node 22+
 
 anomaly describe
 anomaly evaluate
@@ -218,7 +218,7 @@ data/                      2,688 labelled hours, from a fixed seed
 tools/make_data.py         the generator; CI fails if the output drifts
 tools/export_demo.py       copies the data into the demo and records the scores it must match
 docs/anomaly.js            the detectors and scoring for the browser
-tests/                     27 tests, plus 16 for the demo in tests/web
+tests/                     27 tests, plus 22 for the demo in tests/web
 ```
 
 ## Not included
