@@ -4,8 +4,8 @@
   <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>anomaly — Interactive Anomaly Detection Demo</title>
-  <meta name="description" content="Generate a synthetic metric with injected faults, run z-score / robust z-score / IQR / EWMA / seasonal residual detectors in the browser, and compare strict vs point-adjusted F1.">
+  <title>Anomaly Detection: seven detectors, and one of them is guessing</title>
+  <meta name="description" content="Seven detectors hunt for faults in sixteen weeks of server traffic, and one of them only draws random numbers. See which alarms are real, break a live server yourself, or load your own readings.">
   <meta name="theme-color" content="#c8436b" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#180b0e" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>!</text></svg>">
@@ -358,20 +358,21 @@
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="anomaly — Interactive Anomaly Detection Demo">
-<meta property="og:description" content="Generate a synthetic metric with injected faults, run z-score / robust z-score / IQR / EWMA / seasonal residual detectors in the browser, and compare strict vs point-adjusted F1.">
+<meta property="og:title" content="Anomaly Detection: seven detectors, and one of them is guessing">
+<meta property="og:description" content="Seven detectors hunt for faults in sixteen weeks of server traffic, and one of them only draws random numbers. See which alarms are real, break a live server yourself, or load your own readings.">
 <meta property="og:url" content="https://umer-78.github.io/anomaly-detection/">
 <meta property="og:image" content="https://umer-78.github.io/anomaly-detection/og.jpg">
-<meta property="og:image:alt" content="anomaly — Interactive Anomaly Detection Demo: the live demo">
+<meta property="og:image:alt" content="Anomaly Detection: seven detectors, and one of them is guessing">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Josefin Sans', system-ui, sans-serif; --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 700; --fx-tracking: -0.01em; --fx-title-case: none; --fx-radius: 10px; --fx-hero-radius: 20px; --fx-control-radius: 8px; --accent: #c8436b; --accent-hover: #b32e5a; --accent-soft: #feedf0; --accent-glow: rgb(200 67 107 / 0.16); --on-accent: #ffffff; --fx-2: #9d850b; --fx-3: #b781ec; --bg: #fff7f8; --bg-elevated: #fffdfd; --surface: #fffefe; --surface-2: #fdf0f2; --surface-3: #f5e7e9; --border: #e9d9dc; --border-strong: #d0bfc2; --line: #e9d9dc; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #f57293; --accent-hover: #fe8fa8; --accent-soft: rgb(245 114 147 / 0.14); --accent-glow: rgb(245 114 147 / 0.2); --on-accent: #1d0c10; --fx-2: #ccb034; --fx-3: #d1a9fd; --bg: #180b0e; --bg-elevated: #1f1214; --surface: #231518; --surface-2: #2c1d20; --surface-3: #362629; --border: #3a2c2f; --border-strong: #4c3e41; --line: #3a2c2f; } }
 :root[data-look][data-theme="dark"] { --accent: #f57293; --accent-hover: #fe8fa8; --accent-soft: rgb(245 114 147 / 0.14); --accent-glow: rgb(245 114 147 / 0.2); --on-accent: #1d0c10; --fx-2: #ccb034; --fx-3: #d1a9fd; --bg: #180b0e; --bg-elevated: #1f1214; --surface: #231518; --surface-2: #2c1d20; --surface-3: #362629; --border: #3a2c2f; --border-strong: #4c3e41; --line: #3a2c2f; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/+esm" data-fx>
 <link rel="modulepreload" href="fx3d.js" data-fx>
 <link rel="canonical" href="https://umer-78.github.io/anomaly-detection/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "anomaly — Interactive Anomaly Detection Demo", "url": "https://umer-78.github.io/anomaly-detection/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Generate a synthetic metric with injected faults, run z-score / robust z-score / IQR / EWMA / seasonal residual detectors in the browser, and compare strict vs point-adjusted F1.", "image": "https://umer-78.github.io/anomaly-detection/og.jpg", "sameAs": "https://github.com/umer-78/anomaly-detection"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Anomaly Detection: seven detectors, and one of them is guessing", "url": "https://umer-78.github.io/anomaly-detection/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Seven detectors hunt for faults in sixteen weeks of server traffic, and one of them only draws random numbers. See which alarms are real, break a live server yourself, or load your own readings.", "image": "https://umer-78.github.io/anomaly-detection/og.jpg", "sameAs": "https://github.com/umer-78/anomaly-detection"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -384,812 +385,79 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Machine learning &amp; AI · Python</span>
-      <div class="brand">
-        <div class="icon">!</div>
-        <div>
-          <h1>anomaly</h1>
-          <p class="sub">Detect anomalies in metrics — z-score, robust z-score, IQR, EWMA and seasonal residual, with scoring that does not flatter itself.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Seven detectors. One is guessing.</h1>
+          <p class="sub">They’re hunting for faults in sixteen weeks of server traffic. See who finds them, who cries wolf, and how a detector that never looks at the data can still get a decent grade.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/anomaly-detection">GitHub</a>
+        <a class="btn primary" href="#hunt">Start the hunt</a>
+        <a class="btn" href="https://github.com/umer-78/anomaly-detection">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>anomaly-detection</span><span>monitoring</span><span>isolation-forest</span><span>time-series</span></div></div>
+      <div class="fx-stats"><div><b>2,688</b><span>hours of traffic, each one labelled</span></div><div><b>6</b><span>faults hidden in them</span></div></div>
     </header>
 
-    <section class="card" aria-labelledby="gen-h">
-      <h2 id="gen-h"><span class="section-num">01</span> Generate a labelled series</h2>
-      <p class="muted" style="margin-top:0">Sixteen weeks of hourly request rate with a daily rhythm, a weekend dip and a slow climb. Four kinds of fault are injected and labelled: spike, dip (outage), level shift, and a variance burst. Tune the knobs and re-run.</p>
-      <div class="row" style="margin-bottom:10px">
-        <div>
-          <label for="seed">Seed</label>
-          <input id="seed" type="number" value="20260918" min="1" step="1">
-        </div>
-        <div>
-          <label for="detector">Detector</label>
-          <select id="detector">
-            <option value="seasonal" selected>seasonal residual</option>
-            <option value="zscore">z-score</option>
-            <option value="robust">robust z-score</option>
-            <option value="iqr">iqr</option>
-            <option value="ewma">ewma</option>
-            <option value="random">random (control)</option>
-          </select>
-        </div>
-        <div>
-          <label for="quantile">Threshold quantile <span class="mono" id="qLabel">0.98</span></label>
-          <input id="quantile" type="range" min="0.80" max="0.995" step="0.005" value="0.98">
-        </div>
-        <button class="primary" id="runBtn">Run detector</button>
+    <section class="card" id="hunt" aria-labelledby="hunt-h" data-fx-noreset>
+      <h2 id="hunt-h">Who finds the faults?</h2>
+      <p class="lead" id="huntLead"></p>
+      <div class="views" id="views" role="group" aria-label="Zoom to"></div>
+      <div class="paper" id="paper"><canvas id="strip" tabindex="0" role="img" aria-label="The readings with every alarm circled"></canvas></div>
+      <div class="keys" id="stripKeys"></div>
+      <p class="big-line" id="huntSays" aria-live="polite"></p>
+      <div class="lanes" id="lanes" role="radiogroup" aria-label="Detector"></div>
+      <div class="knobs">
+        <div class="field"><label for="q">Sound the alarm on the strangest <output id="qV"></output></label><input id="q" type="range" min="0.5" max="20" step="0.5" value="2"><p class="fine">Measured on the first half, which every detector learns from. The labels are never used to set it.</p></div>
+        <div class="field"><span class="lab" id="season-l">The seasonal one learns</span><div class="seg" id="season" role="group" aria-labelledby="season-l"></div><p class="fine" id="seasonSays"></p></div>
       </div>
-      <canvas id="chart" width="920" height="320" role="img" aria-label="Time series with true anomalies and detector flags"></canvas>
-      <div class="legend">
-        <span><span class="dot" style="background:var(--accent)"></span>series</span>
-        <span><span class="dot" style="background:var(--bad)"></span>true anomaly (labelled)</span>
-        <span><span class="dot" style="background:#f59e0b"></span>detector flag</span>
-      </div>
-      <div class="stats" id="stats"></div>
-      <div class="gap-note" id="gapNote" hidden></div>
-    </section>
-
-    <section class="card" aria-labelledby="det-h">
-      <h2 id="det-h"><span class="section-num">02</span> How each detector scores</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>detector</th><th>idea</th><th>where it fails</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">random</td><td>uniform noise</td><td>everywhere — it is the control</td></tr>
-            <tr><td class="mono">z-score</td><td>distance from the mean in σ</td><td>masking: mean and σ are dragged by the outliers</td></tr>
-            <tr><td class="mono">robust z-score</td><td>distance from the median, scaled by MAD</td><td>still blind to seasonality</td></tr>
-            <tr><td class="mono">iqr</td><td>distance outside the quartiles</td><td>same</td></tr>
-            <tr><td class="mono">ewma</td><td>distance from a moving expectation</td><td>follows a drift, so it will not report one</td></tr>
-            <tr><td class="mono">seasonal residual</td><td>subtract the daily shape, then judge</td><td>needs to know the period</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="muted" style="margin-bottom:0">The threshold is the chosen quantile of the scores the detector produced on the series — never chosen from the labels. Strict F1 is judged point by point; point-adjusted F1 credits a whole segment from one hit, which is why the random control can look respectable on the adjusted number alone.</p>
-    </section>
-
-    <section class="card" aria-labelledby="draw-h">
-      <h2 id="draw-h"><span class="section-num">03</span> Draw your own series</h2>
-      <p class="muted" style="margin-top:0">Sketch a metric directly on the canvas (drag left to right). Inject labelled spikes, then run any detector on your drawing — the same JS ports of the Python detectors score it.</p>
-      <div class="chiprow">
-        <button id="padClear">Clear pad</button>
-        <button id="padSine">Preset: daily rhythm</button>
-        <button id="padInject" class="primary">Inject 3 anomalies</button>
-        <button id="padUse">Run detector on drawing</button>
-        <button id="padResetSeries">Back to generated series</button>
-      </div>
-      <canvas id="pad" class="pad" width="920" height="220" role="img" aria-label="Drawing pad for a custom time series"></canvas>
-      <p class="muted" id="padStatus" style="margin:8px 0 0;font-size:13px">Pad empty — draw a line or load the preset.</p>
-    </section>
-
-    <section class="card" aria-labelledby="cmpd-h">
-      <h2 id="cmpd-h"><span class="section-num">04</span> Detector comparison dashboard</h2>
-      <p class="muted" style="margin-top:0">Every detector scores the current series; each score series is normalised to its own max so the shapes are comparable. The table runs the real strict/point-adjusted metrics for each detector at the quantile set above.</p>
-      <canvas id="cmpChart" width="920" height="300" role="img" aria-label="Normalised detector score overlay"></canvas>
-      <div class="legend" id="cmpLegend"></div>
-      <div class="table-wrap" style="margin-top:12px">
-        <table>
-          <thead><tr><th>detector</th><th class="num">flags</th><th class="num">strict P</th><th class="num">strict R</th><th class="num">strict F1</th><th class="num">point-adj F1</th></tr></thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
+      <details class="top-alarms"><summary>The strongest alarms</summary><div class="scroll" id="alarms" tabindex="0" aria-label="The strongest alarms"></div><button type="button" id="saveAlarms">Download every alarm</button></details>
+      <div class="drop" id="drop">
+        <p id="fileSays"></p>
+        <div class="drop-go"><label class="btn" for="pick">Use your own readings</label><input id="pick" type="file" accept=".csv,.txt,.tsv,text/csv"><button type="button" id="sample" hidden>Back to the sample</button><span id="colPick" hidden><label for="col">Column</label><select id="col"></select></span></div>
+        <p class="problem" id="problem" role="alert" hidden></p>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="thr-h">
-      <h2 id="thr-h"><span class="section-num">05</span> Threshold lab — precision / recall / F1 live</h2>
-      <p class="muted" style="margin-top:0">Drag the threshold along the selected detector's score axis. Flags are recomputed instantly; precision, recall and F1 (both scoring conventions) update in real time. The toggle switches which F1 is headline.</p>
-      <div class="toggles">
-        <strong style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">F1 convention</strong>
-        <label><input type="radio" name="f1mode" value="strict" checked> strict (event-based, point-by-point)</label>
-        <label><input type="radio" name="f1mode" value="adjusted"> point-adjusted</label>
-      </div>
-      <div class="thr-line">
-        <label for="thrSlider" style="margin:0;flex:0 0 auto">threshold</label>
-        <input id="thrSlider" type="range" min="0" max="1" step="0.01" value="0.5">
-        <span class="mono" id="thrVal">0.50</span>
-      </div>
-      <div class="stats" id="thrStats"></div>
-      <div class="finding info" id="f1Explain">
-        <span class="icon">i</span>
-        <div><span class="kind">scoring</span>
-        <div class="detail" id="f1ExplainText"></div></div>
-      </div>
-      <h2 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:18px">Why these points were flagged</h2>
-      <ul class="explain-list" id="explainList"></ul>
+    <section class="card" id="folded" aria-labelledby="folded-h" data-fx-noreset>
+      <h2 id="folded-h">Why the seasonal one wins</h2>
+      <p class="lead" id="foldLead"></p>
+      <div class="seg" id="foldMode" role="group" aria-label="What the height shows"></div>
+      <div class="stage3d" id="land" aria-label="Every day side by side in 3D, hour by hour. Drag or use the arrow keys to turn it."></div>
+      <p class="big-line" id="foldSays" aria-live="polite"></p>
     </section>
 
-    <footer>27 tests · Python 3.10–3.12 · no runtime dependencies · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <section class="card" id="live" aria-labelledby="live-h" data-fx-noreset>
+      <h2 id="live-h">Break the server</h2>
+      <p class="lead">This one is running now, at about ten hours a second. All seven detectors watched eight calm weeks first. Give them something to notice.</p>
+      <div class="breakers" id="breakers" role="group" aria-label="Break something"></div>
+      <div class="paper"><canvas id="feed" role="img" aria-label="Live readings for the last seven days"></canvas></div>
+      <p class="big-line" id="liveSays" aria-live="polite"></p>
+      <div class="scroll wide" tabindex="0" aria-label="Hours each detector took to notice each fault"><table class="board" id="board"></table></div>
+      <p class="fine">Hours until the first alarm after the fault began. False alarms are counted while nothing is broken. A quick reply from the random numbers is luck, and it won’t repeat.</p>
+    </section>
+
+    <section class="card" id="grade" aria-labelledby="grade-h" data-fx-noreset>
+      <h2 id="grade-h">How guessing gets a good grade</h2>
+      <p class="lead">Many published results count a whole fault as found if one alarm lands anywhere inside it. Tap the hours below to raise alarms, and watch what that rule does to your score.</p>
+      <div class="toy" id="toy" role="group" aria-label="Twenty-four hours. Tap one to raise or clear an alarm."></div>
+      <div class="grades" id="grades" aria-live="polite"></div>
+      <h3 id="curveTitle"></h3>
+      <div class="seg" id="curvePick" role="group" aria-label="Detector to grade"></div>
+      <div id="curve"></div>
+      <p class="big-line small" id="curveSays" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="mask" aria-labelledby="mask-h" data-fx-noreset>
+      <h2 id="mask-h">One huge spike can hide another</h2>
+      <p class="lead">A series that sits near 100 has two bad readings. The first is always 250. Make the second one bigger and see whether the first is still noticed.</p>
+      <div class="field"><label for="big">The second bad reading <output id="bigV"></output></label><input id="big" type="range" min="100" max="5000" step="50" value="250"></div>
+      <p class="big-line" id="maskSays" aria-live="polite"></p>
+      <div id="maskChart"></div>
+      <p class="fine">The average and the standard deviation are pulled around by the very readings you’re looking for. The median isn’t: half the data would have to go bad before it moved.</p>
+    </section>
+
+    <footer>The detectors and scores are the ones in <a href="https://github.com/umer-78/anomaly-detection">the Python package</a>, checked against it number by number. The traffic is generated from a fixed recipe, so it describes no real server. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    // === Data generation (ports tools/make_data.py) ===
-    const FAULTS = [
-      ["spike", 640, 5, 3.4], ["dip", 1180, 9, 0.25], ["variance", 1520, 14, 1.0],
-      ["level_shift", 1900, 40, 1.6], ["spike", 2210, 3, 4.1], ["dip", 2560, 6, 0.3],
-    ];
-    const HOURS = 24 * 7 * 16;
-
-    function mulberry32(a) {
-      return function () {
-        let t = (a += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-    function gauss(rng) {
-      let u = 0, v = 0;
-      while (u === 0) u = rng();
-      while (v === 0) v = rng();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    }
-
-    function buildSeries(seed) {
-      const rng = mulberry32(seed >>> 0);
-      const values = [], labels = [], kinds = [];
-      for (let i = 0; i < HOURS; i++) {
-        const hour = i % 24;
-        const weekday = Math.floor(i / 24) % 7; // start Monday
-        const daily = 1 + 0.45 * Math.sin((2 * Math.PI * (hour - 9)) / 24);
-        const weekend = weekday >= 5 ? 0.62 : 1.0;
-        const trend = 1 + 0.0002 * i;
-        let value = 1800 * daily * weekend * trend;
-        let noise = 0.05, label = 0, kind = "";
-        for (const [fault, begin, length, factor] of FAULTS) {
-          if (begin <= i && i < begin + length) {
-            label = 1; kind = fault;
-            if (fault === "variance") noise = 0.18;
-            else value *= factor;
-          }
-        }
-        value *= 1 + gauss(rng) * noise;
-        values.push(Math.max(value, 0));
-        labels.push(label);
-        kinds.push(kind);
-      }
-      return { values, labels, kinds };
-    }
-
-    // === Detectors (ports src/anomaly/detectors.py) ===
-    const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
-    function std(xs) {
-      if (xs.length < 2) return 0;
-      const mu = mean(xs);
-      return Math.sqrt(xs.reduce((s, v) => s + (v - mu) ** 2, 0) / (xs.length - 1));
-    }
-    function median(xs) {
-      const o = [...xs].sort((a, b) => a - b);
-      const m = o.length >> 1;
-      return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
-    }
-    const tiny = (scale, mag) => scale <= 1e-9 * Math.max(mag, 1);
-    function scaleOf(devs) {
-      const mag = devs.length ? mean(devs) : 0;
-      const mad = devs.length ? median(devs) : 0;
-      if (!tiny(mad, mag)) return mad;
-      if (!tiny(mag, mag)) return mag;
-      return 0;
-    }
-
-    const detectors = {
-      random: {
-        name: "random",
-        fit(s) { return this; },
-        score(s) { const r = mulberry32(3); return s.map(() => r()); },
-      },
-      zscore: {
-        name: "z-score", mu: 0, sigma: 0,
-        fit(s) { this.mu = mean(s); this.sigma = std(s); return this; },
-        score(s) { if (!this.sigma) return s.map(() => 0); return s.map((v) => Math.abs(v - this.mu) / this.sigma); },
-      },
-      robust: {
-        name: "robust z-score", med: 0, mad: 0,
-        fit(s) { this.med = median(s); this.mad = scaleOf(s.map((v) => Math.abs(v - this.med))); return this; },
-        score(s) { if (!this.mad) return s.map(() => 0); return s.map((v) => Math.abs(v - this.med) * 0.6745 / this.mad); },
-      },
-      iqr: {
-        name: "iqr", q1: 0, q3: 0,
-        fit(s) { const o = [...s].sort((a, b) => a - b); this.q1 = o[Math.floor(o.length / 4)]; this.q3 = o[Math.floor((3 * o.length) / 4)]; return this; },
-        score(s) { const spread = this.q3 - this.q1; if (!spread) return s.map(() => 0); return s.map((v) => Math.max(this.q1 - v, v - this.q3, 0) / spread); },
-      },
-      ewma: {
-        name: "ewma", alpha: 0.1, centre: 0, sigma: 0,
-        residuals(s) { let level = s[0]; return s.map((v) => { const r = v - level; level = this.alpha * v + (1 - this.alpha) * level; return r; }); },
-        fit(s) { const rs = this.residuals(s); this.centre = median(rs); this.sigma = scaleOf(rs.map((r) => Math.abs(r - this.centre))); return this; },
-        score(s) { if (!this.sigma) return s.map(() => 0); return this.residuals(s).map((r) => Math.abs(r - this.centre) / this.sigma); },
-      },
-      seasonal: {
-        name: "seasonal residual", period: 24, profile: [], mad: 0,
-        fit(s) {
-          const p = this.period;
-          this.profile = Array.from({ length: p }, (_, pos) => {
-            const col = []; for (let i = pos; i < s.length; i += p) col.push(s[i]);
-            return median(col);
-          });
-          const rs = s.map((v, i) => v - this.profile[i % p]);
-          const centre = median(rs);
-          this.mad = scaleOf(rs.map((r) => Math.abs(r - centre)));
-          return this;
-        },
-        score(s) {
-          if (!this.mad) return s.map(() => 0);
-          const rs = s.map((v, i) => v - this.profile[i % this.period]);
-          const centre = median(rs);
-          return rs.map((r) => Math.abs(r - centre) * 0.6745 / this.mad);
-        },
-      },
-    };
-
-    // === Metrics (ports src/anomaly/metrics.py) ===
-    function segments(labels) {
-      const runs = []; let start = null;
-      for (let i = 0; i < labels.length; i++) {
-        if (labels[i] && start === null) start = i;
-        else if (!labels[i] && start !== null) { runs.push([start, i]); start = null; }
-      }
-      if (start !== null) runs.push([start, labels.length]);
-      return runs;
-    }
-    function counts(labels, flags) {
-      let tp = 0, fp = 0, fn = 0;
-      for (let i = 0; i < labels.length; i++) {
-        if (labels[i] && flags[i]) tp++;
-        else if (!labels[i] && flags[i]) fp++;
-        else if (labels[i] && !flags[i]) fn++;
-      }
-      const precision = tp + fp ? tp / (tp + fp) : 0;
-      const recall = tp + fn ? tp / (tp + fn) : 0;
-      const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
-      return { tp, fp, fn, precision, recall, f1 };
-    }
-    function pointAdjusted(labels, flags) {
-      const adj = flags.slice();
-      for (const [s, e] of segments(labels)) {
-        if (flags.slice(s, e).some(Boolean)) for (let i = s; i < e; i++) adj[i] = 1;
-      }
-      return counts(labels, adj);
-    }
-    function quantile(xs, q) {
-      const o = [...xs].sort((a, b) => a - b);
-      const pos = (o.length - 1) * q;
-      const lo = Math.floor(pos), hi = Math.ceil(pos);
-      return o[lo] + (o[hi] - o[lo]) * (pos - lo);
-    }
-
-    // === UI ===
-    const chart = document.getElementById("chart");
-    const ctx = chart.getContext("2d");
-    const qInput = document.getElementById("quantile");
-    const qLabel = document.getElementById("qLabel");
-    qInput.addEventListener("input", () => { qLabel.textContent = Number(qInput.value).toFixed(3); render(); });
-
-    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-
-    let customSeries = null; // { values, labels } drawn by the user
-    let animT = 0, animStart = 0, animRaf = 0;
-
-    function currentSeries(seed) {
-      if (customSeries) return customSeries;
-      return buildSeries(seed);
-    }
-
-    function draw(series, flags, labels, progress = 1, pulse = 0) {
-      const dpr = window.devicePixelRatio || 1;
-      const w = chart.clientWidth || 920, h = 320;
-      chart.width = w * dpr; chart.height = h * dpr;
-      chart.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const pad = { l: 48, r: 12, t: 14, b: 28 };
-      const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-      const min = Math.min(...series), max = Math.max(...series);
-      const x = (i) => pad.l + (i / (series.length - 1)) * iw;
-      const y = (v) => pad.t + (1 - (v - min) / (max - min || 1)) * ih;
-
-      const muted = css("--muted"), border = css("--border"), bad = css("--bad"), accent = css("--accent");
-
-      // grid
-      ctx.strokeStyle = border; ctx.fillStyle = muted; ctx.font = "11px ui-monospace, monospace"; ctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const v = min + ((max - min) * g) / 4;
-        const yy = y(v);
-        ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
-        ctx.textAlign = "right"; ctx.fillText(Math.round(v).toLocaleString(), pad.l - 6, yy + 3);
-      }
-
-      // anomaly bands (only as far as the animated line has reached)
-      const nShown = Math.max(2, Math.floor(series.length * progress));
-      ctx.fillStyle = "rgba(185,28,28,0.12)";
-      for (const [s, e] of segments(labels)) {
-        if (s >= nShown) continue;
-        ctx.fillRect(x(s), pad.t, Math.max(x(Math.min(e - 1, nShown - 1)) - x(s), 2), ih);
-      }
-
-      // series line with animated draw-on
-      ctx.strokeStyle = accent; ctx.lineWidth = 1.5; ctx.beginPath();
-      for (let i = 0; i < nShown; i++) (i ? ctx.lineTo(x(i), y(series[i])) : ctx.moveTo(x(i), y(series[i])));
-      ctx.stroke();
-
-      // true anomalies
-      ctx.fillStyle = bad;
-      labels.forEach((l, i) => { if (l && i < nShown) { ctx.beginPath(); ctx.arc(x(i), y(series[i]), 3, 0, Math.PI * 2); ctx.fill(); } });
-
-      // flags with pulse rings
-      ctx.fillStyle = "#f59e0b";
-      flags.forEach((f, i) => {
-        if (!f || i >= nShown) return;
-        const px = x(i), py = y(series[i]);
-        if (pulse > 0) {
-          ctx.strokeStyle = "rgba(245,158,11,0.7)";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.arc(px, py, 3.5 + pulse * 7, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
-      });
-
-      ctx.fillStyle = muted; ctx.textAlign = "left";
-      ctx.fillText("hour 0", pad.l, h - 8);
-      ctx.textAlign = "right"; ctx.fillText("hour " + (series.length - 1), w - pad.r, h - 8);
-    }
-
-    function animateChart(series, flags, labels) {
-      cancelAnimationFrame(animRaf);
-      animStart = performance.now();
-      const dur = 550, pulseDur = 1400;
-      function frame(now) {
-        const t = (now - animStart) / dur;
-        const progress = Math.min(1, t < 0 ? 0 : 1 - Math.pow(1 - Math.min(t, 1), 3));
-        const pt = (now - animStart) / pulseDur;
-        const pulse = pt <= 1 ? Math.sin(Math.min(pt, 1) * Math.PI) : 0;
-        draw(series, flags, labels, progress, pulse);
-        if (pt <= 1.05 || progress < 1) animRaf = requestAnimationFrame(frame);
-      }
-      animRaf = requestAnimationFrame(frame);
-    }
-
-    function detectorExplanation(key, det, values, scores, threshold, topIdx) {
-      const i = topIdx;
-      const v = values[i];
-      const s = scores[i];
-      if (key === "zscore") {
-        return `x=${v.toFixed(1)}, μ=${det.mu.toFixed(1)}, σ=${det.sigma.toFixed(1)} → |x−μ|/σ = ${s.toFixed(3)} ≥ threshold ${threshold.toFixed(3)}`;
-      }
-      if (key === "robust") {
-        return `x=${v.toFixed(1)}, median=${det.med.toFixed(1)}, MAD-based scale=${det.mad.toFixed(2)} → 0.6745·|x−med|/scale = ${s.toFixed(3)} ≥ ${threshold.toFixed(3)}`;
-      }
-      if (key === "iqr") {
-        const dist = Math.max(det.q1 - v, v - det.q3, 0);
-        return `x=${v.toFixed(1)}, Q1=${det.q1.toFixed(1)}, Q3=${det.q3.toFixed(1)}, IQR=${(det.q3 - det.q1).toFixed(1)} → outside distance/IQR = ${s.toFixed(3)} ≥ ${threshold.toFixed(3)}`;
-      }
-      if (key === "ewma") {
-        return `x=${v.toFixed(1)}, one-step residual from EWMA(α=${det.alpha}) → |residual−centre|/scale = ${s.toFixed(3)} ≥ ${threshold.toFixed(3)}`;
-      }
-      if (key === "seasonal") {
-        const expected = det.profile[i % det.period];
-        return `x=${v.toFixed(1)}, seasonal profile[hour ${i % det.period}]=${expected.toFixed(1)} → residual z = ${s.toFixed(3)} ≥ ${threshold.toFixed(3)}`;
-      }
-      if (key === "random") {
-        return `control detector: score=${s.toFixed(3)} ≥ ${threshold.toFixed(3)} — no relation to the data`;
-      }
-      return `score=${s.toFixed(3)} ≥ threshold ${threshold.toFixed(3)}`;
-    }
-
-    function runDetectorOn(values, labels, key, q) {
-      const det = detectors[key];
-      det.fit(values);
-      const scores = det.score(values);
-      const threshold = quantile(scores, q);
-      const flags = scores.map((s) => (s >= threshold ? 1 : 0));
-      return { det, scores, threshold, flags };
-    }
-
-    function renderComparison(values, labels, q) {
-      const keys = ["zscore", "robust", "iqr", "ewma", "seasonal", "random"];
-      const colors = { zscore: "#2563eb", robust: "#8b5cf6", iqr: "#059669", ewma: "#f59e0b", seasonal: "#dc2626", random: "#6b7280" };
-      const runs = {};
-      for (const k of keys) runs[k] = runDetectorOn(values, labels, k, q);
-
-      const cmp = document.getElementById("cmpChart");
-      const cctx = cmp.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = cmp.clientWidth || 920, h = 300;
-      cmp.width = w * dpr; cmp.height = h * dpr; cmp.style.height = h + "px";
-      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cctx.clearRect(0, 0, w, h);
-      const pad = { l: 40, r: 12, t: 14, b: 28 };
-      const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-      const x = (i) => pad.l + (i / (values.length - 1)) * iw;
-      const y = (v) => pad.t + (1 - v) * ih;
-      const muted = css("--muted"), border = css("--border");
-      cctx.strokeStyle = border; cctx.fillStyle = muted; cctx.font = "11px ui-monospace, monospace"; cctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const yy = y(g / 4);
-        cctx.beginPath(); cctx.moveTo(pad.l, yy); cctx.lineTo(w - pad.r, yy); cctx.stroke();
-        cctx.textAlign = "right"; cctx.fillText((g / 4).toFixed(2), pad.l - 6, yy + 3);
-      }
-      // true anomaly bands
-      cctx.fillStyle = "rgba(185,28,28,0.10)";
-      for (const [s, e] of segments(labels)) cctx.fillRect(x(s), pad.t, Math.max(x(e - 1) - x(s), 2), ih);
-
-      document.getElementById("cmpLegend").innerHTML = keys.map((k) =>
-        `<span><span class="dot" style="background:${colors[k]}"></span>${detectors[k].name}</span>`).join("") +
-        `<span><span class="dot" style="background:rgba(185,28,28,0.35)"></span>true anomaly</span>`;
-
-      for (const k of keys) {
-        const sc = runs[k].scores;
-        const mx = Math.max(...sc, 1e-9);
-        cctx.strokeStyle = colors[k]; cctx.lineWidth = k === "seasonal" ? 2 : 1.3;
-        cctx.globalAlpha = k === "random" ? 0.55 : 0.9;
-        cctx.beginPath();
-        sc.forEach((v, i) => { const nv = Math.min(v / mx, 1); i ? cctx.lineTo(x(i), y(nv)) : cctx.moveTo(x(i), y(nv)); });
-        cctx.stroke();
-        cctx.globalAlpha = 1;
-      }
-      cctx.fillStyle = muted; cctx.textAlign = "left";
-      cctx.fillText("hour 0", pad.l, h - 8);
-      cctx.textAlign = "right"; cctx.fillText("hour " + (values.length - 1), w - pad.r, h - 8);
-
-      document.getElementById("cmpBody").innerHTML = keys.map((k) => {
-        const { flags } = runs[k];
-        const strict = counts(labels, flags);
-        const adj = pointAdjusted(labels, flags);
-        const nf = flags.reduce((a, b) => a + b, 0);
-        return `<tr>
-          <td>${detectors[k].name}</td>
-          <td class="num">${nf}</td>
-          <td class="num">${strict.precision.toFixed(3)}</td>
-          <td class="num">${strict.recall.toFixed(3)}</td>
-          <td class="num">${strict.f1.toFixed(3)}</td>
-          <td class="num">${adj.f1.toFixed(3)}</td>
-        </tr>`;
-      }).join("");
-      return runs;
-    }
-
-    let thrState = null; // { scores, values, labels, key }
-
-    function updateThresholdLab() {
-      if (!thrState) return;
-      const thr = Number(document.getElementById("thrSlider").value);
-      document.getElementById("thrVal").textContent = thr.toFixed(2);
-      const flags = thrState.scores.map((s) => (s >= thr ? 1 : 0));
-      const strict = counts(thrState.labels, flags);
-      const adj = pointAdjusted(thrState.labels, flags);
-      const mode = document.querySelector('input[name="f1mode"]:checked').value;
-      const headline = mode === "strict" ? strict.f1 : adj.f1;
-      document.getElementById("thrStats").innerHTML = `
-        <div class="stat"><div class="k">alerts</div><div class="v">${flags.reduce((a, b) => a + b, 0)}</div></div>
-        <div class="stat"><div class="k">precision</div><div class="v">${strict.precision.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">recall</div><div class="v">${strict.recall.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">strict F1</div><div class="v ${mode === "strict" ? "accent" : ""}">${strict.f1.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">point-adj F1</div><div class="v ${mode === "adjusted" ? "accent" : ""}">${adj.f1.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">headline (${mode})</div><div class="v ${headline >= 0.5 ? "good" : "bad"}">${headline.toFixed(3)}</div></div>
-      `;
-      document.getElementById("f1ExplainText").innerHTML = mode === "strict"
-        ? `<strong>Strict (event-based) F1</strong> judges every point: a flag counts only if that exact point is a true anomaly. Missed points inside a real segment stay false negatives. This is the honest number — it is what a point-by-point alerting system actually achieves.`
-        : `<strong>Point-adjusted F1</strong> expands any flagged point to its whole true segment before scoring. One hit inside a 9-hour outage marks all 9 hours detected. This inflates scores (a random control can look respectable) — always read it next to strict F1, never alone.`;
-
-      // explanations for top flagged points
-      const top = thrState.scores
-        .map((s, i) => ({ s, i }))
-        .filter((o) => thrState.scores[o.i] >= thr)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 6);
-      const list = document.getElementById("explainList");
-      if (!top.length) {
-        list.innerHTML = `<li class="muted">No points flagged at this threshold — raise it... wait, lower it.</li>`;
-      } else {
-        list.innerHTML = top.map(({ s, i }, n) => {
-          const isTrue = thrState.labels[i];
-          const why = detectorExplanation(thrState.key, thrState.det, thrState.values, thrState.scores, thr, i);
-          return `<li style="animation-delay:${n * 0.04}s">
-            <span class="pt">hour ${i}</span>
-            <span class="badge ${isTrue ? "ok" : "warn"}" style="margin-left:8px">${isTrue ? "true anomaly" : "false alert"}</span>
-            <span class="badge info" style="margin-left:6px">score ${s.toFixed(3)}</span>
-            <div class="why">${why}</div>
-          </li>`;
-        }).join("");
-      }
-    }
-
-    function render() {
-      const seed = Number(document.getElementById("seed").value) || 20260918;
-      const key = document.getElementById("detector").value;
-      const q = Number(qInput.value);
-      const { values, labels } = currentSeries(seed);
-      const { det, scores, threshold, flags } = runDetectorOn(values, labels, key, q);
-
-      const strict = counts(labels, flags);
-      const adj = pointAdjusted(labels, flags);
-      const nFlags = flags.reduce((a, b) => a + b, 0);
-      const nTrue = labels.reduce((a, b) => a + b, 0);
-      const mode = document.querySelector('input[name="f1mode"]:checked').value;
-      const headline = mode === "strict" ? strict.f1 : adj.f1;
-
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="k">points</div><div class="v">${values.length.toLocaleString()}</div></div>
-        <div class="stat"><div class="k">true anomalies</div><div class="v">${nTrue}</div></div>
-        <div class="stat"><div class="k">alerts</div><div class="v">${nFlags}</div></div>
-        <div class="stat"><div class="k">strict F1</div><div class="v ${strict.f1 >= 0.4 ? "good" : "bad"}">${strict.f1.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">point-adj F1</div><div class="v">${adj.f1.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">headline (${mode})</div><div class="v accent">${headline.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">precision / recall</div><div class="v" style="font-size:14px">${strict.precision.toFixed(2)} / ${strict.recall.toFixed(2)}</div></div>
-      `;
-
-      const gap = document.getElementById("gapNote");
-      const ratio = strict.f1 > 0 ? adj.f1 / strict.f1 : adj.f1 > 0 ? Infinity : 0;
-      if (key === "random") {
-        gap.hidden = false;
-        gap.innerHTML = `<strong>Control detector.</strong> Strict F1 ${strict.f1.toFixed(3)} against point-adjusted ${adj.f1.toFixed(3)} — a ${ratio === Infinity ? "∞" : ratio.toFixed(1)}× lift from arithmetic alone. Fire often enough and point adjustment credits every segment you merely graze.`;
-      } else if (adj.f1 - strict.f1 > 0.15) {
-        gap.hidden = false;
-        gap.innerHTML = `<strong>Point adjustment inflates this run.</strong> Strict F1 ${strict.f1.toFixed(3)} becomes ${adj.f1.toFixed(3)} once one hit inside a segment marks the whole segment detected. Always read both.`;
-      } else {
-        gap.hidden = true;
-      }
-
-      animateChart(values, flags, labels);
-
-      // threshold lab state
-      const sMin = Math.min(...scores), sMax = Math.max(...scores);
-      const sl = document.getElementById("thrSlider");
-      sl.min = Math.floor(sMin * 100) / 100;
-      sl.max = Math.ceil(sMax * 100) / 100;
-      if (Number(sl.value) < Number(sl.min) || Number(sl.value) > Number(sl.max)) sl.value = threshold.toFixed(2);
-      thrState = { scores, values, labels, key, det };
-      updateThresholdLab();
-
-      renderComparison(values, labels, q);
-    }
-
-    document.getElementById("runBtn").addEventListener("click", render);
-    ["seed", "detector", "quantile"].forEach((id) => document.getElementById(id).addEventListener("change", render));
-    document.getElementById("thrSlider").addEventListener("input", updateThresholdLab);
-    document.querySelectorAll('input[name="f1mode"]').forEach((el) => el.addEventListener("change", () => { render(); }));
-    window.addEventListener("resize", render);
-
-    // === Drawing pad ===
-    const pad = document.getElementById("pad");
-    const pctx = pad.getContext("2d");
-    let padValues = [];
-    let padLabels = [];
-    let padDrawing = false;
-
-    const PAD_N = 240;
-    function padSetupCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      const w = pad.clientWidth || 920, h = 220;
-      pad.width = w * dpr; pad.height = h * dpr; pad.style.height = h + "px";
-      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { w, h };
-    }
-
-    function padPaint() {
-      const { w, h } = padSetupCanvas();
-      pctx.clearRect(0, 0, w, h);
-      const pad0 = { l: 40, r: 12, t: 12, b: 24 };
-      const iw = w - pad0.l - pad0.r, ih = h - pad0.t - pad0.b;
-      const VMIN = 0, VMAX = 2400;
-      const x = (i) => pad0.l + (i / (PAD_N - 1)) * iw;
-      const y = (v) => pad0.t + (1 - (v - VMIN) / (VMAX - VMIN)) * ih;
-      pctx.strokeStyle = css("--border"); pctx.fillStyle = css("--muted");
-      pctx.font = "11px ui-monospace, monospace"; pctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const v = VMIN + ((VMAX - VMIN) * g) / 4;
-        const yy = y(v);
-        pctx.beginPath(); pctx.moveTo(pad0.l, yy); pctx.lineTo(w - pad0.r, yy); pctx.stroke();
-        pctx.textAlign = "right"; pctx.fillText(String(Math.round(v)), pad0.l - 6, yy + 3);
-      }
-      if (padValues.length > 1) {
-        // injected anomaly bands
-        pctx.fillStyle = "rgba(185,28,28,0.14)";
-        for (const [s, e] of segments(padLabels)) {
-          pctx.fillRect(x(s), pad0.t, Math.max(x(e - 1) - x(s), 2), ih);
-        }
-        pctx.strokeStyle = css("--accent"); pctx.lineWidth = 1.8; pctx.beginPath();
-        padValues.forEach((v, i) => (i ? pctx.lineTo(x(i), y(v)) : pctx.moveTo(x(i), y(v))));
-        pctx.stroke();
-        pctx.fillStyle = css("--bad");
-        padLabels.forEach((l, i) => { if (l) { pctx.beginPath(); pctx.arc(x(i), y(padValues[i]), 3.5, 0, Math.PI * 2); pctx.fill(); } });
-      } else {
-        pctx.fillStyle = css("--muted"); pctx.textAlign = "center";
-        pctx.fillText("drag here to draw a time series", w / 2, h / 2);
-      }
-      pctx.fillStyle = css("--muted"); pctx.textAlign = "left";
-      pctx.fillText("t=0", pad0.l, h - 8);
-      pctx.textAlign = "right"; pctx.fillText("t=" + (PAD_N - 1), w - pad0.r, h - 8);
-      document.getElementById("padStatus").textContent = padValues.length
-        ? `${padValues.length} points drawn · ${padLabels.reduce((a, b) => a + b, 0)} labelled anomaly point(s) — press "Run detector on drawing".`
-        : "Pad empty — draw a line or load the preset.";
-    }
-
-    function padIndexFromEvent(e) {
-      const rect = pad.getBoundingClientRect();
-      const pad0 = { l: 40, r: 12 };
-      const iw = rect.width - pad0.l - pad0.r;
-      const px = e.clientX - rect.left - pad0.l;
-      const i = Math.round((px / iw) * (PAD_N - 1));
-      const VMIN = 0, VMAX = 2400;
-      const py = e.clientY - rect.top - 12;
-      const ih = rect.height - 12 - 24;
-      const v = VMIN + (1 - py / ih) * (VMAX - VMIN);
-      return { i: Math.max(0, Math.min(PAD_N - 1, i)), v: Math.max(VMIN, Math.min(VMAX, v)) };
-    }
-
-    function padEnsure() {
-      if (!padValues.length) {
-        padValues = new Array(PAD_N).fill(1200);
-        padLabels = new Array(PAD_N).fill(0);
-      }
-    }
-
-    pad.addEventListener("pointerdown", (e) => {
-      pad.setPointerCapture(e.pointerId);
-      padDrawing = true;
-      padEnsure();
-      const { i, v } = padIndexFromEvent(e);
-      padValues[i] = v; padLabels[i] = 0;
-      padPaint();
-    });
-    pad.addEventListener("pointermove", (e) => {
-      if (!padDrawing) return;
-      const { i, v } = padIndexFromEvent(e);
-      padValues[i] = v; padLabels[i] = 0;
-      padPaint();
-    });
-    pad.addEventListener("pointerup", () => { padDrawing = false; });
-    pad.addEventListener("pointercancel", () => { padDrawing = false; });
-
-    document.getElementById("padClear").addEventListener("click", () => {
-      padValues = []; padLabels = []; padPaint();
-    });
-    document.getElementById("padSine").addEventListener("click", () => {
-      const rng = mulberry32(Date.now() & 0xffff);
-      padValues = Array.from({ length: PAD_N }, (_, i) =>
-        Math.max(0, 1200 * (1 + 0.4 * Math.sin((2 * Math.PI * (i % 24)) / 24)) + gauss(rng) * 60));
-      padLabels = new Array(PAD_N).fill(0);
-      padPaint();
-    });
-    document.getElementById("padInject").addEventListener("click", () => {
-      padEnsure();
-      const rng = mulberry32((Date.now() / 1000) & 0xffff);
-      for (let k = 0; k < 3; k++) {
-        const center = 20 + Math.floor(rng() * (PAD_N - 40));
-        const len = 2 + Math.floor(rng() * 4);
-        const factor = rng() < 0.5 ? 1.9 + rng() : 0.35 - rng() * 0.15;
-        for (let j = center; j < center + len && j < PAD_N; j++) {
-          padValues[j] = Math.max(0, padValues[j] * factor);
-          padLabels[j] = 1;
-        }
-      }
-      padPaint();
-    });
-    document.getElementById("padUse").addEventListener("click", () => {
-      if (padValues.length < 8) { document.getElementById("padStatus").textContent = "Draw at least a few points first (or load the preset)."; return; }
-      customSeries = { values: padValues.slice(), labels: padLabels.slice() };
-      render();
-      document.getElementById("chart").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-    document.getElementById("padResetSeries").addEventListener("click", () => {
-      customSeries = null;
-      render();
-    });
-    padPaint();
-    render();
-  </script>
-
   </main>
-  <!-- share-link: "Copy link" saves this demo's inputs in the URL (?s=...) so the link reopens with the same result. -->
-  <style>
-    .share-link-row { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    .share-link-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; max-width: 100%; }
-    .share-link-btn svg { width: 16px; height: 16px; flex: none; }
-    .share-link-out { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
-    .share-link-out input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: #1f2937; color: inherit; }
-    .share-link-out button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; cursor: pointer; }
-  </style>
-  <script>
-    (() => {
-      const FIELDS = ["seed", "detector", "quantile", "thrSlider"];
-      const RUN = "runBtn"; // a button to press after restoring, for pages that do not recompute on input
-      const $ = (id) => document.getElementById(id);
-      const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const value = (f) => (f.type === 'checkbox' ? f.checked : f.value);
-      const DEFAULTS = Object.fromEntries(FIELDS.filter((id) => $(id)).map((id) => [id, value($(id))]));
-      // Only what differs from the page's own starting values goes in the link, so it stays short.
-      const read = () => {
-        const o = {};
-        for (const id of FIELDS) { const f = $(id); if (f && value(f) !== DEFAULTS[id]) o[id] = value(f); }
-        return o;
-      };
-      const apply = (o) => {
-        for (const id of FIELDS) {
-          const f = $(id);
-          if (!f || !(id in o)) continue;
-          if (f.type === 'checkbox') f.checked = !!o[id];
-          else if (f.tagName === 'SELECT' && ![...f.options].some((op) => op.value === String(o[id]))) continue;
-          else f.value = o[id];
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        const run = RUN && $(RUN);
-        if (run?.tagName === 'FORM') run.requestSubmit(); else run?.click();
-      };
-      const show = (url) => {
-        document.querySelector('.share-link-out')?.remove();
-        const box = document.createElement('div');
-        box.className = 'share-link-out';
-        box.setAttribute('role', 'status');
-        box.innerHTML = '<span>Link copied</span><input readonly aria-label="Shareable link"><button type="button">Close</button>';
-        box.querySelector('input').value = url;
-        box.querySelector('button').addEventListener('click', () => box.remove());
-        document.body.append(box);
-        return box;
-      };
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn share-link-btn';
-      btn.title = 'Copy a link that reopens this demo with your current inputs';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span>';
-      btn.addEventListener('click', async () => {
-        const url = `${location.origin}${location.pathname}?s=${enc(read())}`;
-        btn.dataset.link = url;
-        const box = show(url);
-        try { await navigator.clipboard.writeText(url); }
-        catch { box.querySelector('span').textContent = 'Copy this link:'; box.querySelector('input').select(); }
-        if (url.length > 8000) box.querySelector('span').textContent = 'Long link (some apps may cut it):';
-      });
-      // In the header's action row when it fits; on its own row under the header when it would push the page sideways.
-      const actions = document.querySelector('header .actions') || document.querySelector('.actions');
-      const row = document.createElement('div');
-      row.className = 'share-link-row';
-      const place = () => {
-        if (!actions) { if (!row.isConnected) { row.append(btn); document.body.prepend(row); } return; }
-        if (btn.parentElement !== actions) actions.append(btn);
-        if (actions.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
-          row.append(btn);
-          (actions.closest('header') || actions).after(row);
-        } else row.remove();
-      };
-      place();
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 150); });
-      const s = new URLSearchParams(location.search).get('s');
-      if (s) {
-        let o = null;
-        try { o = dec(s); } catch { /* a damaged link just opens the demo as normal */ }
-        if (o && typeof o === 'object') {
-          const go = () => setTimeout(() => apply(o), 80);
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        }
-      }
-    })();
-  </script>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>
